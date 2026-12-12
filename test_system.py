@@ -22,7 +22,8 @@ def test_basic_functionality():
         print("Testing data fetch...")
         ticker = yf.Ticker("BTC-USD")
         # Fetch just a small amount of data for testing
-        data = ticker.history(start="2024-01-01", end="2024-01-10", interval='1d')
+        # SMA(20) needs more than a few sessions; a 10-day window returns None
+        data = ticker.history(start="2023-06-01", end="2024-01-10", interval='1d')
         print(f"✅ Data fetch successful: {len(data)} rows")
         
         # Test indicator calculation

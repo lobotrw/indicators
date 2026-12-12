@@ -11,7 +11,14 @@ def fetch_sth_mvrv_data():
     return pd.DataFrame({'Date': dates, 'STH MVRV': sth_mvrv})
 
 # Fetch historical Bitcoin price data from Yahoo Finance
-btc_data = yf.download('BTC-USD', start='2020-01-01', end=pd.Timestamp.today())
+btc_data = yf.download(
+    'BTC-USD',
+    start='2020-01-01',
+    end=pd.Timestamp.today(),
+    auto_adjust=True,
+    multi_level_index=False,
+    progress=False,
+)
 btc_data.reset_index(inplace=True)
 
 # Fetch historical STH MVRV data
@@ -42,7 +49,7 @@ for std_dev, color, label in zip(std_devs, colors, labels):
 
 # Add a secondary y-axis for Bitcoin price
 ax2 = ax1.twinx()
-ax2.plot(btc_data['Date'], btc_data['Adj Close'], label='Bitcoin Price', color='blue', alpha=0.6)
+ax2.plot(btc_data['Date'], btc_data['Close'], label='Bitcoin Price', color='blue', alpha=0.6)
 ax2.set_ylabel('Bitcoin Price (USD)')
 
 # Labeling and titles

@@ -4,7 +4,14 @@ import matplotlib.pyplot as plt
 import yfinance as yf
 
 # Fetch Bitcoin price data from Yahoo Finance
-btc_data = yf.download('BTC-USD', start='2020-01-01', end=pd.Timestamp.today())
+btc_data = yf.download(
+    'BTC-USD',
+    start='2020-01-01',
+    end=pd.Timestamp.today(),
+    auto_adjust=True,
+    multi_level_index=False,
+    progress=False,
+)
 btc_data = btc_data[['Close']]
 btc_data = btc_data.rename(columns={'Close': 'BTC Price'})
 

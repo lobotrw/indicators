@@ -131,26 +131,26 @@ def calculate_and_display_indicators(df):
     # 19. Bollinger Bands (BB)
     try:
         # Default length=20, std=2
-        bbands = df.ta.bbands(length=20, std=2) # BBL_20_2.0, BBM_20_2.0, BBU_20_2.0, BBB_20_2.0, BBP_20_2.0
+        bbands = df.ta.bbands(length=20, lower_std=2, upper_std=2) # BBL_20_2_2, BBM_20_2_2, BBU_20_2_2, BBB_20_2_2, BBP_20_2_2
         df = pd.concat([df, bbands], axis=1)
         print("\n19. Bollinger Bands (20, 2):")
-        print(df[['BBL_20_2.0', 'BBM_20_2.0', 'BBU_20_2.0']].tail())
+        print(df[['BBL_20_2_2', 'BBM_20_2_2', 'BBU_20_2_2']].tail())
         calculated_indicators.append("Bollinger Bands (BB)")
     except Exception as e:
         print(f"Error calculating Bollinger Bands: {e}")
 
     # 20. Bollinger Bands %B (%B)
-    # This is typically part of the bbands calculation in pandas_ta (BBP_20_2.0)
-    if 'BBP_20_2.0' in df.columns:
-        print("\n20. Bollinger Bands %B (BBP_20_2.0):")
-        print(df['BBP_20_2.0'].tail())
+    # This is typically part of the bbands calculation in pandas_ta (BBP_20_2_2)
+    if 'BBP_20_2_2' in df.columns:
+        print("\n20. Bollinger Bands %B (BBP_20_2_2):")
+        print(df['BBP_20_2_2'].tail())
         calculated_indicators.append("Bollinger Bands %B")
 
     # 21. Bollinger BandWidth (BBW)
-    # This is also part of the bbands calculation in pandas_ta (BBB_20_2.0)
-    if 'BBB_20_2.0' in df.columns:
-        print("\n21. Bollinger BandWidth (BBB_20_2.0):")
-        print(df['BBB_20_2.0'].tail())
+    # This is also part of the bbands calculation in pandas_ta (BBB_20_2_2)
+    if 'BBB_20_2_2' in df.columns:
+        print("\n21. Bollinger BandWidth (BBB_20_2_2):")
+        print(df['BBB_20_2_2'].tail())
         calculated_indicators.append("Bollinger BandWidth (BBW)")
 
     # 22. Bollinger Bars - Skipped (visual interpretation/not a standard series)
@@ -215,9 +215,9 @@ def calculate_and_display_indicators(df):
     # 29. Choppiness Index (CHOP)
     try:
         # Default length=14
-        df.ta.chop(length=14, append=True) # Appends 'CHOP_14_1_100' (length, atr_length, scalar)
+        df.ta.chop(length=14, append=True) # Appends 'CHOP_14_1_100.0' (length, atr_length, scalar)
         print("\n29. Choppiness Index (CHOP_14):")
-        print(df['CHOP_14_1_100'].tail()) # Using default atr_length=1
+        print(df['CHOP_14_1_100.0'].tail()) # Using default atr_length=1
         calculated_indicators.append("Choppiness Index (CHOP)")
     except Exception as e:
         print(f"Error calculating CHOP: {e}")
