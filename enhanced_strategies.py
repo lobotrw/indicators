@@ -73,11 +73,12 @@ class EnhancedTradingStrategies:
         df['MACD_Signal'] = macd_data[f'MACDs_{macd_fast}_{macd_slow}_{macd_signal}']
         df['MACD_Hist'] = macd_data[f'MACDh_{macd_fast}_{macd_slow}_{macd_signal}']
         
-        # Calculate Bollinger Bands
-        bb_data = ta.bbands(df['Close'], length=bb_period, std=bb_std)
-        df['BB_Lower'] = bb_data[f'BBL_{bb_period}_{bb_std}.0']
-        df['BB_Middle'] = bb_data[f'BBM_{bb_period}_{bb_std}.0']
-        df['BB_Upper'] = bb_data[f'BBU_{bb_period}_{bb_std}.0']
+        # Calculate Bollinger Bands (pandas_ta 0.4 names bands by lower and upper std)
+        bb_data = ta.bbands(df['Close'], length=bb_period, lower_std=bb_std, upper_std=bb_std)
+        bb_suffix = f"_{bb_period}_{bb_std}_{bb_std}"
+        df['BB_Lower'] = bb_data[f'BBL{bb_suffix}']
+        df['BB_Middle'] = bb_data[f'BBM{bb_suffix}']
+        df['BB_Upper'] = bb_data[f'BBU{bb_suffix}']
         
         # Calculate BB position
         df['BB_Position'] = (df['Close'] - df['BB_Lower']) / (df['BB_Upper'] - df['BB_Lower'])
@@ -235,11 +236,12 @@ class EnhancedTradingStrategies:
         df['ATR'] = ta.atr(df['High'], df['Low'], df['Close'], length=atr_period)
         df['ATR_MA'] = ta.sma(df['ATR'], length=10)  # ATR moving average
         
-        # Calculate Bollinger Bands
-        bb_data = ta.bbands(df['Close'], length=bb_period, std=bb_std)
-        df['BB_Lower'] = bb_data[f'BBL_{bb_period}_{bb_std}.0']
-        df['BB_Upper'] = bb_data[f'BBU_{bb_period}_{bb_std}.0']
-        df['BB_Middle'] = bb_data[f'BBM_{bb_period}_{bb_std}.0']
+        # Calculate Bollinger Bands (pandas_ta 0.4 names bands by lower and upper std)
+        bb_data = ta.bbands(df['Close'], length=bb_period, lower_std=bb_std, upper_std=bb_std)
+        bb_suffix = f"_{bb_period}_{bb_std}_{bb_std}"
+        df['BB_Lower'] = bb_data[f'BBL{bb_suffix}']
+        df['BB_Upper'] = bb_data[f'BBU{bb_suffix}']
+        df['BB_Middle'] = bb_data[f'BBM{bb_suffix}']
         df['BB_Width'] = (df['BB_Upper'] - df['BB_Lower']) / df['Close'] * 100
         
         # Calculate Keltner Channels
